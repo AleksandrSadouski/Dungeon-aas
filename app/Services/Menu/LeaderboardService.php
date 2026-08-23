@@ -24,7 +24,7 @@
         $players = Cache::remember($nameTop, 240, function () use ($currentColumn, $limit) {
             return Player::orderBy($currentColumn, 'desc')->select('name', $currentColumn)->limit($limit)->get();
             });
-        return LeaderboardResource::collection($players);
+        return $players;
     }
 
     public function getLeaderboard(string $typeTop)

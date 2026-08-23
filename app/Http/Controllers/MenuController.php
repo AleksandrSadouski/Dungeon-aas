@@ -96,8 +96,9 @@ class MenuController extends Controller
 
     public function showLeaderboard(Request $request)
     {
+        $players = $this->leaderboardService->getLeaderboard($request->query('type_top'));
         return response()->json(['status' => 'success',
         'message' => 'Show Leaderboard',
-        'data' => $this->leaderboardService->getLeaderboard($request->query('type_top'))], 200);
+        'data' => LeaderboardResource::collection($players)], 200);
     }
 }
