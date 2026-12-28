@@ -10,7 +10,7 @@ class PlayerResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
-        return ['player_id' => $this->id,
+        return [
         'name' => $this->name,
         'kol_game' => $this->kol_game,
         'max_rooms' => $this->max_rooms,

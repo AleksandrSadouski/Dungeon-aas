@@ -9,8 +9,7 @@ class SessionResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
-        return ['session_id' => $this->id,
-        'player_id' => $this->player_id,
+        return [
         'health' => $this->health,
         'armor' => $this->armor,
         'kol_rooms' => $this->kol_rooms,
